@@ -19,6 +19,11 @@ require("lazy_specs")
 -- LSP config
 -- Nvim 0.11+ API; the server definitions come from the nvim-lspconfig plugin on the runtimepath.
 -- rust-analyzer is set up by rustaceanvim (see lua/plugins/rustaceanvim.lua).
+-- vim-tabby's client speaks UTF-16 positions and attaches to every buffer. Ask the servers enabled
+-- below for UTF-16 as well; when clients in one buffer disagree, :checkhealth vim.lsp warns.
+vim.lsp.config("*", { capabilities = { general = { positionEncodings = { "utf-16" } } } })
+-- clangd's own definition sends a legacy offsetEncoding list with UTF-8 first, which wins over the above.
+vim.lsp.config("clangd", { capabilities = { offsetEncoding = { "utf-16" } } })
 vim.lsp.config("jdtls", { cmd = { "jdtls" } })
 -- Only enable a server whose binary is installed; :checkhealth vim.lsp warns about the rest.
 local servers = {

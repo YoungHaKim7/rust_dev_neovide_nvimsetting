@@ -89,7 +89,7 @@ require("lazy").setup({
     branch = "master",
     config = function()
       require("nvim-treesitter.configs").setup({
-        ensure_installed = {"jsonc","rust","bash","css","html","yaml","toml","lua","svelte","vue","typescript","dart","comment","regex","tsx","json5","make"},
+        ensure_installed = {"jsonc","rust","bash","css","html","yaml","toml","lua","svelte","vue","typescript","dart","comment","regex","tsx","json5","make","zig"},
         sync_install = false,
         ignore_install = {"javascript"},
         highlight = {

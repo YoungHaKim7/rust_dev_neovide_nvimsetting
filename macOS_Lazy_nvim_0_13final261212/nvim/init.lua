@@ -6,6 +6,34 @@ vim.F.if_nil = vim.nonnil
 if vim.uri and vim.uri.from_fname then
   vim.uri_from_fname = vim.uri.from_fname
 end
+-- Compat: Nvim 0.13 hands a Tree-sitter query handler a list of nodes per capture, where it used to
+-- hand one node. The archived master branch of nvim-treesitter indexes the single node in its own
+-- handlers, so parsing Markdown with a code fence or Bash with a heredoc raised "attempt to call
+-- method 'range' (a nil value)" (rust-analyzer hover popups, READMEs). Hand them the first node.
+local ts_handlers = {
+  ["nth?"] = true,
+  ["is?"] = true,
+  ["kind-eq?"] = true,
+  ["set-lang-from-mimetype!"] = true,
+  ["set-lang-from-info-string!"] = true,
+  ["downcase!"] = true,
+}
+local ts_query = require("vim.treesitter.query")
+for _, register in ipairs({ "add_directive", "add_predicate" }) do
+  local register_handler = ts_query[register]
+  ts_query[register] = function(name, handler, opts)
+    if ts_handlers[name] then
+      local single_node = handler
+      handler = function(match, pattern, source, pred, metadata)
+        return single_node(setmetatable({}, { __index = function(_, id)
+          local nodes = match[id]
+          return type(nodes) == "table" and nodes[1] or nodes
+        end }), pattern, source, pred, metadata)
+      end
+    end
+    return register_handler(name, handler, opts)
+  end
+end
 
 require("globals")
 require("vim_g")

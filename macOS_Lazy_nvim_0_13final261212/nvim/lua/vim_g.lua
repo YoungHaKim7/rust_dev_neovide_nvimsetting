@@ -19,7 +19,10 @@ vim.g.neovide_opacity = 0.95
 vim.g.neovide_remember_window_size = true
 -- vim.g.neovide_cursor_vfx_mode = "railgun"
 vim.g.neovide_cursor_vfx_mode = ""
-vim.opt.guifont = "Hack Nerd Font Mono:22"
+-- Neovide only finds this family if it is installed: ~/Library/Fonts holds "Hack Nerd Font", not
+-- "Hack Nerd Font Mono", and asking for the missing one logged "Font can't be updated to" at startup.
+-- Sizes are read only when written as h22. settings.lua sets guifont again after this and wins.
+vim.opt.guifont = "Hack Nerd Font:h22"
 -- vim.g.neovide_cursor_animation_length = 0.9
 -- vim.g.neovide_cursor_tail_size = 0.1
 -- allow us to use the cmd key in neovide

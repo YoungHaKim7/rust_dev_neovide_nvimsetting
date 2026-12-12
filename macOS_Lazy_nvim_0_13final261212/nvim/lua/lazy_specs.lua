@@ -68,7 +68,13 @@ require("lazy").setup({
 
   -- Rust
   { "rust-lang/rust.vim" },
-  { "simrat39/rust-tools.nvim", config = function() require("plugins/rusty-tools") end },
+  -- rust-tools.nvim is archived and needs the deprecated nvim-lspconfig setup API
+  {
+    "mrcjkb/rustaceanvim",
+    version = "^9",
+    lazy = false, -- it lazy-loads itself on the rust filetype
+    init = function() require("plugins/rustaceanvim") end,
+  },
 
   { "chentoast/marks.nvim", config = function() require("plugins/marks") end },
 

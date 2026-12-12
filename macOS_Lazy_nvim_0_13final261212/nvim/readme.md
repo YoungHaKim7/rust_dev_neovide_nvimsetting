@@ -74,18 +74,11 @@ you need to install rust `fmt`, `clippy`, `rust-analyzer` we assume you already 
 
 1. For Debugger to Work you need to [Download CODELLDB](https://marketplace.visualstudio.com/items?itemName=vadimcn.vscode-lldb)
 
-1. Update Path for CodeLLDB
+1. CodeLLDB Path
 
-`./lua/plugins/rusty-tools.lua`
+`./lua/plugins/rustaceanvim.lua`
 
-```lua
--- Update this path
-local extension_path = vim.env.HOME .. '/.vscode/extensions/vadimcn.vscode-lldb-1.6.10/'
-local codelldb_path = extension_path .. 'adapter/codelldb'
-local liblldb_path = extension_path .. 'lldb/lib/liblldb.dylib' -- this is a  *.so file on windows/linux
-local nnoremap = require("utils/nnoremap")
-local custom_attach = require("keymaps/rust_tools")
-```
+The newest `vadimcn.vscode-lldb-*` folder under `~/.vscode/extensions/` is picked automatically, so there is no path to update when the extension updates.
 
 1. To make Rust Play works which is binded on CMD+C (ONLY FOR LINUX AND MAC USERS)
 
@@ -101,17 +94,20 @@ let g:rust_clip_command = 'xclip -selection clipboard'
 - [r] - enabled only on Rust Projects
 - [g] - generals purpose key bindings
 #### Rust Run/Test [r]
+`:RustRun`, `:RustTest` and `:RustPlay` come from [rust.vim](https://github.com/rust-lang/rust.vim). The other Rust commands come from [rustaceanvim](https://github.com/mrcjkb/rustaceanvim) (`:RustLsp ...`, see `:help rustaceanvim`).
+
 - F1 = Rust Run
 - F2 = Rust Run Test Under Cursor (only for Cargo projects, defaults to running all test for single file .rs)
 - F3 = Rust Runnables
 - F4 = Undo Tree Toggle (Not Rust Related) [g]
 - F5 = Rust Debuggables (Rust Debugger)
-- F6 = Start Stand Alone Rust Server for Single File
-- F7 = Reload Rust Workspace
+- F7 = Restart Rust Analyzer (it reloads the workspace by itself whenever Cargo.toml is saved)
 - F8 = Toggle DAP REPL
 - F9 = Run ONLY IGNORED Test
 
 - CMD + C = Copy Rust File Content to Rust Playground
+
+A standalone `.rs` file gets its own rust-analyzer automatically, so there is no "start standalone server" key anymore.
 
 #### Debugger [r]
 - CMD + ` = toggle Debugger UI
